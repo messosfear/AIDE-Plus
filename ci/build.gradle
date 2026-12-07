@@ -173,6 +173,7 @@ android {
         }
         // Resource overlays: appAideBase < app_rewrite < app_flavor
         aide {
+            manifest.srcFile "$root/app_flavor/src/main/AndroidManifest.xml"
             res.srcDirs = [rewriteRes]
             assets.srcDirs = ["$rewriteResources/assets"]
             jniLibs.srcDirs = ["$rewriteResources/jniLibs"]
