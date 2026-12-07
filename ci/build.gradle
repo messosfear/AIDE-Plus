@@ -106,6 +106,16 @@ def unpackedResources = { String module ->
     }
     out
 }
+// Java resources of the dex jars (e.g. ECJ's parser tables), which the appended dex files load at runtime.
+def dexJarResources = layout.buildDirectory.dir('generated/ci-resources/dex-jars').get().asFile
+project.delete(dexJarResources)
+dexJars.each { jar ->
+    project.copy {
+        from(zipTree(jar)) { exclude '**/*.dex', 'META-INF/com/android/**', 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'META-INF/MANIFEST.MF' }
+        into dexJarResources
+        includeEmptyDirs = false
+    }
+}
 def baseResources = unpackedResources('appAideBase')
 def rewriteResources = unpackedResources('app_rewrite')
 
@@ -159,7 +169,7 @@ android {
             res.srcDirs = [baseRes]
             assets.srcDirs = ["$baseResources/assets"]
             jniLibs.srcDirs = ["$baseResources/jniLibs"]
-            resources.srcDirs = ["$baseResources/resources"]
+            resources.srcDirs = ["$baseResources/resources", dexJarResources]
         }
         // Resource overlays: appAideBase < app_rewrite < app_flavor
         aide {
