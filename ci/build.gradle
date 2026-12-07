@@ -282,6 +282,7 @@ androidComponents {
             dependsOn "assemble$cap"
             def outFile = layout.buildDirectory.file("outputs/ci/AIDE-Pro-$abi-${name}.apk").get().asFile
             inputs.files(dexJars)
+            inputs.files(fileTree(layout.buildDirectory.dir("outputs/apk/$flavorDir/$buildTypeDir")) { include '*.apk' })
             outputs.file(outFile)
             doLast {
                 def buildTools = new File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}")
