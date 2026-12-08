@@ -200,6 +200,13 @@ android {
         debug {
             signingConfig signingConfigs.debug
         }
+        release {
+            // Signed with the repository's debug key for now.
+            signingConfig signingConfigs.debug
+            // The prebuilt AIDE+ dex calls into these classes by name, so they must not be shrunk or renamed.
+            minifyEnabled false
+            shrinkResources false
+        }
     }
 
     androidResources {

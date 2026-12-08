@@ -27,11 +27,11 @@ jobs:
 
       - name: Build APK
         working-directory: ci
-        run: ./gradlew ciApkAideDebug -PtargetAbi=$TARGET_ABI --stacktrace
+        run: ./gradlew ciApkAideRelease -PtargetAbi=$TARGET_ABI --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AIDE-Pro-${{ env.TARGET_ABI }}-debug
+          name: AIDE-Pro-${{ env.TARGET_ABI }}-release
           path: ci/build/outputs/ci/*.apk
           if-no-files-found: error
