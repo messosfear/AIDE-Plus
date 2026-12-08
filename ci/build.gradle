@@ -194,6 +194,12 @@ android {
             storePassword '123789456'
             storeFile file("$root/app_flavor/debug.jks")
         }
+        release{
+			keyAlias "AIDE+"
+			keyPassword "123789456"
+			storePassword "123789456"
+			storeFile file("$root/app_flavor/release.jks")
+		}
     }
 
     buildTypes {
@@ -202,7 +208,7 @@ android {
         }
         release {
             // Signed with the repository's debug key for now.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             // The prebuilt AIDE+ dex calls into these classes by name, so they must not be shrunk or renamed.
             minifyEnabled false
             shrinkResources false
